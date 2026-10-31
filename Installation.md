@@ -13,7 +13,8 @@ https://github.com/dxcufgb/FoundryVTT-tile-triggers/releases/latest/download/mod
 
 ## Recommended
 
-[Sequencer](https://foundryvtt.com/packages/sequencer) for the *Play animation* action. Without it that action only shows a warning; everything else works.
+- [Sequencer](https://foundryvtt.com/packages/sequencer) for the *Play animation* action. Without it that action only shows a warning; everything else works (a random patch is still picked).
+- [Dxcufgb's Canvas Effects](https://github.com/dxcufgb/FoundryVTT-canvas-effects) for the *Show / hide canvas effect area* action, which is only in the list while that module is active.
 
 ## Next
 

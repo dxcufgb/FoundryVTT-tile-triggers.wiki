@@ -12,7 +12,7 @@ tt.registerAction("my-module.shout", {
     { key: "loud", type: "checkbox", label: "Loud", default: false },
     { key: "volume", type: "number", label: "Volume", default: 1, min: 0, max: 1, step: 0.1, showIf: a => a.loud }
   ],
-  summary: a => a.text,                  // optional: short text on the collapsed card
+  summary: a => a.text,                  // optional: short text on the collapsed card; (action, context) => string
   run: async (action, ctx) => {          // runs on the GM's client
     await ChatMessage.create({ content: action.loud ? action.text.toUpperCase() : action.text });
   }
@@ -30,10 +30,14 @@ tt.registerAction("my-module.shout", {
 | `formula` | |
 | `number` | with `min`, `max`, `step` |
 | `checkbox` | |
-| `select` | with `options`: `{ value: label }`, or a function returning one |
+| `select` | with `options`: `{ value: label }`, or a function `(context) => ({ value: label })` |
 | `file` | with `fileType`, e.g. `"audio"` or `"imagevideo"` |
 | `doc` (one UUID) | with `docTypes`, e.g. `["Token", "Tile"]` |
 | `docs` (an array of UUIDs) | with `docTypes`, e.g. `["Token", "Tile"]` |
+
+The editor calls an `options` function and `summary` with `context = { tile, scene }`: the tile being edited and its scene (for options that depend on the scene, like the areas of the *Show / hide canvas effect area* action). A saved value a `select` no longer offers stays selected, shown as *Missing*.
+
+A field with `key: "target"` and the default `"trigger"` starts on `"inside"` when it is added to a round start or initiative count trigger. Use the same `target` values as the module's actions (`trigger`, `inside`, `picked`, `patch`) if you want that.
 
 ## The run function
 

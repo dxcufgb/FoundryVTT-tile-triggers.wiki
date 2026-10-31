@@ -11,6 +11,7 @@ Actions run in order on the GM's client (a GM must be logged in).
   - its own **On success** and **On failure** action lists, which can hold any actions, including more checks
 - **Damage / healing.** A formula and a damage type, with healing types for healing. Roll once for everyone or separately per token.
 - **Condition.** Add, remove or toggle a status effect.
+- **Push token.** Moves tokens a number of spaces (1–20): away from this tile's centre, toward it, toward or away from a picked token, tile or note, away from the triggering token, or in a fixed compass direction. Tokens move along the grid one space at a time (on square grids diagonally too) and stop on the last free space before a wall or another token. The push is a normal move, so the tokens set off other tiles' *enters*, *leaves* and *ends its move* triggers on the way, and a pit tile with *Stop movement* catches them. Put it in a saving throw's *On failure* list with target **The triggering token** to push only those who failed. Walls are checked with Foundry's movement collision when the GM views the scene; on another scene the walls are checked as plain lines (one-way walls then block both ways).
 
 ## Scene
 
@@ -19,7 +20,10 @@ Actions run in order on the GM's client (a GM must be logged in).
 - **Teleport** to a destination tile, on this scene or another one. Players' views are pulled along.
 - **Change tile image** (an opened trapdoor, a pulled lever).
 - **Pan camera** for the token's player(s), all players, everyone or only the GM.
-- **Play animation** with Sequencer, e.g. JB2A files at the token or the tile. Needs the Sequencer module; without it the action warns and is skipped.
+- **Screen shake** for the same choice of people: low, medium, high or a strength in pixels, for 0.1–10 seconds. It shakes the map, not the windows, and puts the view back exactly where it was. Only people looking at the tile's scene see it, and anyone can switch it off for themselves with the **Allow screen shake** [setting](Settings).
+- **Play animation** with Sequencer, e.g. JB2A files at the token, the tile, or a **random patch in this tile**. Needs the Sequencer module; without it the action warns and is skipped.
+  - A random patch has a size in spaces (4 × 4 by default). It is grid-aligned and lies wholly inside the tile's area, also on ellipses and rotated tiles. Later actions in the same list can target **Tokens in the random patch**: a saving throw, damage, a condition, a push. The patch is picked even without Sequencer or an effect file, so the action can also just pick a patch. If no patch of that size fits in the tile, a console warning says so and the patch is empty.
+- **Show / hide canvas effect area** (only with [Dxcufgb's Canvas Effects](https://github.com/dxcufgb/FoundryVTT-canvas-effects) active): show, hide or toggle one of the effect areas on the tile's scene, picked by name (it is stored by its id, so renaming the area is fine). A deleted area or a disabled Canvas Effects module logs a console warning and the action is skipped.
 
 ## Game, chat & media
 
@@ -43,7 +47,7 @@ Messages can use `{token}` `{actor}` `{player}` `{user}` `{tile}` `{trigger}` `{
 
 ## Targets
 
-Actions on tokens can target **the triggering token**, **all tokens on this tile**, or **picked tokens**.
+Actions on tokens can target **the triggering token**, **all tokens on this tile**, **picked tokens**, or **tokens in the random patch** (the patch an earlier *Play animation* action in the same list picked; none when there is no patch). Round start and initiative count triggers have no triggering token; see [Triggers](Triggers#round-start-and-initiative-count).
 
 ## Your own actions
 

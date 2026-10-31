@@ -4,7 +4,7 @@
 Actions run on the GM's client, so a GM must be logged in. Check that **Tile triggers active** is on in [Settings](Settings), that **Triggers on this tile are active** is ticked, and that the tile is not [disarmed](Disarming-a-Tile). Also check the trigger's options on [Triggers](Triggers): **Applies to**, **Ignore hidden tokens**, **Fires** (a "once" trigger needs *Reset fired*), **Chance %** and **Combat**.
 
 **A round start or initiative count trigger doesn't fire.**
-The combat must be started and belong to the tile's scene. With **Only when a token is on the tile** on, a token that counts (**Applies to**, **Ignore hidden tokens**, **Detection**) must stand on the tile. Each fires once per round: stepping back and forward again doesn't fire it again. **Combat: only out of combat** never fires for these.
+The combat must be started and be on the tile's scene: linked to it, or (unlinked encounters) with a combatant whose token is on it. With Tile Triggers 1.2.0 the combat had to be linked to the scene; update to 1.2.1. With **Only when a token is on the tile** on, a token that counts (**Applies to**, **Ignore hidden tokens**, **Detection**) must stand on the tile. Each fires once per round: stepping back and forward again doesn't fire it again. **Combat: only out of combat** never fires for these.
 
 **My saving throw on a round start trigger does nothing.**
 These triggers have no triggering token, so actions on **The triggering token** have nobody to act on. Use **All tokens on this tile**, or **Tokens in the random patch** after a random patch.

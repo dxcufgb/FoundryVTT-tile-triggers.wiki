@@ -9,6 +9,13 @@ Open the Tile Triggers window from the Tiles controls, the tile configuration or
 
 Changes are kept until you click **Save**.
 
+## In the window
+
+- The tile head has the tile's **Name**, its **Area** (rectangle or ellipse), **Triggers on this tile are active** and the **Disarmed** toggle.
+- **Copy** copies all triggers of the tile; **Paste** adds them to another tile. A tile copied on the canvas keeps its triggers, with nothing marked as fired.
+- **Reset fired** forgets which triggers on the tile have fired (for "once" triggers).
+- Each trigger has a ▶ **Fire now** button: it uses the selected token and ignores the trigger's conditions. Triggers and actions can also be moved up or down, duplicated and deleted.
+
 The outline toggle switches the same setting as **Show trigger outlines** in [Settings](Settings). Disarmed tiles look different in the outline and the tile list; see [Disarming a Tile](Disarming-a-Tile).
 
 ## Next

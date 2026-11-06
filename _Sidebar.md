@@ -13,6 +13,7 @@
 **For module authors**
 - [API](API)
 - [Custom Actions](Custom-Actions)
+- [Debug Recorder integration](Debug-Recorder-integration)
 
 **Help**
 - [Troubleshooting](Troubleshooting)

@@ -21,14 +21,14 @@ Actions run in order on the GM's client (a GM must be logged in).
 - **Change tile image** (an opened trapdoor, a pulled lever).
 - **Pan camera** for the token's player(s), all players, everyone or only the GM.
 - **Screen shake** for the same choice of people: low, medium, high or a strength in pixels, for 0.1–10 seconds. It shakes the map, not the windows, and puts the view back exactly where it was. Only people looking at the tile's scene see it, and anyone can switch it off for themselves with the **Allow screen shake** [setting](Settings).
-- **Play animation** with Sequencer, e.g. JB2A files at the token, the tile, or a **random patch in this tile**. Needs the Sequencer module; without it the action warns and is skipped.
+- **Play animation (Sequencer)** with Sequencer, e.g. JB2A files at the token, the tile, or a **random patch in this tile**. Needs the Sequencer module; without it the action warns and is skipped.
   - A random patch has a size in spaces (4 × 4 by default). It is grid-aligned and lies wholly inside the tile's area, also on ellipses and rotated tiles. Later actions in the same list can target **Tokens in the random patch**: a saving throw, damage, a condition, a push. The patch is picked even without Sequencer or an effect file, so the action can also just pick a patch. If no patch of that size fits in the tile, a console warning says so and the patch is empty.
 - **Show / hide canvas effect area** (only with [Dxcufgb's Canvas Effects](https://github.com/dxcufgb/FoundryVTT-canvas-effects) active): show, hide or toggle one of the effect areas on the tile's scene, picked by name (it is stored by its id, so renaming the area is fine). A deleted area or a disabled Canvas Effects module logs a console warning and the action is skipped.
 
 ## Game, chat & media
 
 - **Pause / unpause the game.**
-- **Chat message.** Whisper to the GM, whisper to the token's player(s), or post publicly, as the narrator or the token.
+- **Chat message / whisper.** Whisper to the GM, whisper to the token's player(s), or post publicly, as the narrator or the token.
 - **Play sound** for everyone, the players, the token's player(s) or only the GM.
 - **Show journal** entry or page.
 - **Draw from roll table.**
